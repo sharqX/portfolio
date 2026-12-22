@@ -88,27 +88,6 @@ a:focus-visible {
   border-bottom: 1px solid var(--ink);
 }
 
-.sheet-bar nav {
-  display: flex;
-  gap: 20px;
-}
-
-.sheet-bar a {
-  text-decoration: none;
-}
-
-.sheet-bar a:hover,
-.sheet-bar a.active--exact {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-
-.sheet-bar a.active--exact {
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 2px;
-}
-
 .sheet-hero {
   padding: 56px 32px 32px;
   border-bottom: 1px solid var(--ink);
@@ -378,6 +357,7 @@ a:focus-visible {
 
 /* Theme toggle */
 .theme-toggle {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -435,7 +415,7 @@ html[data-theme='dark'] .theme-label--to-light {
   z-index: 2;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 400px) {
   .bar-title {
     display: none;
   }

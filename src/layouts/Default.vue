@@ -1,7 +1,6 @@
 <template>
   <div class="sheet">
     <header class="sheet-bar meta">
-      <g-link to="/">S&mdash;001</g-link>
       <span class="bar-title">SOFTWARE ENGINEER / INFRASTRUCTURE</span>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" :aria-pressed="String(isDark)"
         @click="toggleTheme">
