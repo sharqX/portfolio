@@ -40,7 +40,13 @@
           <div class="label">03 / EXPERIENCE</div>
           <div class="body">
             <article v-for="job in experience" :key="job.position + job.dates" class="exp">
-              <h3><a :href="job.url" target="_blank" rel="noopener noreferrer">{{ job.company }}</a></h3>
+              <h3>
+                <a :href="job.url" target="_blank" rel="noopener noreferrer" @mousemove="nudgePreview"
+                  @mouseleave="resetPreview">{{ job.company }}</a>
+                <span class="preview" aria-hidden="true">
+                  <img :src="job.preview" alt="" width="640" height="350" decoding="async">
+                </span>
+              </h3>
               <p class="meta">{{ job.position }} &middot; {{ job.dates }}</p>
               <ul>
                 <li v-for="item in job.items" :key="item">{{ item }}</li>
@@ -98,9 +104,8 @@ export default {
   },
   mounted() {
     const el = this.$refs.magnet;
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!el || !canHover || reduce) return;
+    if (!el || reduce) return;
 
     // The pull begins at the orange dot in the heading and strengthens the closer
     // the cursor gets to the button.
@@ -155,6 +160,8 @@ export default {
     };
 
     this.onPointerMove = (e) => {
+      // Only react to a real mouse or pen; touch has no hover, so there is nothing to attract to.
+      if (e.pointerType === 'touch') return;
       pointer = { x: e.clientX, y: e.clientY };
       if (!frame) frame = requestAnimationFrame(update);
     };
@@ -162,6 +169,23 @@ export default {
 
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', this.onPointerLeave);
+  },
+  methods: {
+    // The hover card drifts a few pixels with the cursor while it is over the company name.
+    nudgePreview(e) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const box = e.currentTarget.getBoundingClientRect();
+      const nx = ((e.clientX - box.left) / box.width) * 2 - 1; // -1 (left edge) .. 1 (right edge)
+      const ny = ((e.clientY - box.top) / box.height) * 2 - 1; // -1 (top) .. 1 (bottom)
+      const card = e.currentTarget.parentElement;
+      card.style.setProperty('--px', `${(nx * 10).toFixed(1)}px`);
+      card.style.setProperty('--py', `${(ny * 5).toFixed(1)}px`);
+    },
+    resetPreview(e) {
+      const card = e.currentTarget.parentElement;
+      card.style.setProperty('--px', '0px');
+      card.style.setProperty('--py', '0px');
+    },
   },
   beforeDestroy() {
     window.removeEventListener('pointermove', this.onPointerMove);
@@ -211,6 +235,7 @@ export default {
         {
           company: 'Vantage Circle',
           url: 'https://www.vantagecircle.com/',
+          preview: '/previews/vantagecircle.jpg',
           position: 'Associate Performance Test Engineer',
           dates: '2026/04 – Present',
           items: [
@@ -223,6 +248,7 @@ export default {
         {
           company: 'PearlThoughts',
           url: 'https://pearlthoughts.com/',
+          preview: '/previews/pearlthoughts.jpg',
           position: 'DevOps Engineer Intern',
           dates: '2024/06 – 2024/07',
           items: [

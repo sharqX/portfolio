@@ -183,6 +183,7 @@ a:focus-visible {
 }
 
 .exp h3 {
+  position: relative;
   font-size: 20px;
   font-weight: 500;
   margin: 0;
@@ -464,4 +465,48 @@ html[data-theme='dark'] .theme-label--to-light {
 .magnet:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Hover card: a small preview of the company's website. */
+.preview {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  width: 360px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-weight: 400;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  translate: var(--px, 0px) var(--py, 0px); /* set from JS: the card drifts with the cursor */
+  pointer-events: none;
+  transition: opacity 0.12s, transform 0.12s, visibility 0s 0.12s, translate 0.3s ease-out;
+}
+
+.exp h3 a:hover + .preview,
+.exp h3 a:focus-visible + .preview {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s 0.15s, transform 0.18s 0.15s, visibility 0s 0.15s, translate 0.3s ease-out;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .preview {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview {
+    transform: none;
+  }
 }
