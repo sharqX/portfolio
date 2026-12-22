@@ -1,9 +1,11 @@
 # BUILD STAGE
-FROM node:lts AS builder
+FROM node:26 AS builder
 
 ENV NODE_OPTIONS=--openssl-legacy-provider
 
 WORKDIR /app
+
+RUN npm install -g yarn@1
 
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
@@ -12,11 +14,11 @@ COPY . .
 RUN yarn build
 
 # RUNTIME STAGE
-FROM node:lts-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
-RUN yarn global add serve@14
+RUN npm install -g serve@14
 
 COPY --from=builder /app/dist ./dist
 
