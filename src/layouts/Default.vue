@@ -16,7 +16,7 @@
 
     <footer class="sheet-foot meta">
       <span>&copy; Sharique Zarar Rahman 2026</span>
-      <span>Rev 2026.12</span>
+      <span>Rev {{ version }}</span>
     </footer>
   </div>
 </template>
@@ -28,7 +28,8 @@ const THEME_INIT = "(function(){try{var t=localStorage.getItem('theme');if(t!=='
 
 export default {
   data() {
-    return { isDark: false };
+    // Injected at build time by the deploy pipeline; "dev" when running locally.
+    return { isDark: false, version: process.env.GRIDSOME_APP_VERSION || 'dev' };
   },
   metaInfo: {
     script: [{ vmid: 'theme-init', innerHTML: THEME_INIT, type: 'text/javascript' }],

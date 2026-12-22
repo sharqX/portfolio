@@ -5,12 +5,25 @@ on:
     branches:
       - main
 
+# One deploy at a time, so two quick pushes can't be given the same version number.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push the release tag
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and all tags, so the next version can be worked out
+
+      - name: Work out version
+        id: version
+        run: echo "version=$(bash .github/scripts/next-version.sh)" >> "$GITHUB_OUTPUT"
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
@@ -23,7 +36,11 @@ jobs:
         with:
           push: true
           context: .
-          tags: thesharqx/portfolio:latest
+          build-args: |
+            APP_VERSION=${{ steps.version.outputs.version }}
+          tags: |
+            thesharqx/portfolio:latest
+            thesharqx/portfolio:${{ steps.version.outputs.version }}
 
       - name: Sync compose file to EC2
         uses: appleboy/scp-action@v0.1.7
@@ -49,3 +66,7 @@ jobs:
             docker compose up -d
             sudo docker image prune -af
 
+      - name: Tag release
+        run: |
+          git tag "v${{ steps.version.outputs.version }}"
+          git push origin "v${{ steps.version.outputs.version }}"

@@ -10,6 +10,10 @@ RUN npm install -g yarn@1
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
 
+# Release version shown in the site footer (set by the CI/CD pipeline).
+ARG APP_VERSION=dev
+ENV GRIDSOME_APP_VERSION=$APP_VERSION
+
 COPY . .
 RUN yarn build
 
