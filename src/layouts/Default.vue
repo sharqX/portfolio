@@ -2,7 +2,7 @@
   <div class="sheet">
     <header class="sheet-bar meta">
       <g-link to="/">S&mdash;001</g-link>
-      <span>DEVOPS / INFRASTRUCTURE</span>
+      <span>SOFTWARE ENGINEER / INFRASTRUCTURE</span>
     </header>
 
     <div class="sheet-main">

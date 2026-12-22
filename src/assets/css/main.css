@@ -345,3 +345,25 @@ a:focus-visible {
     width: 110px;
   }
 }
+
+.prj .stack {
+  display: block;
+  margin-top: 4px;
+}
+
+.kv td[colspan] {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.cert {
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.cert:hover {
+  text-decoration-color: var(--signal);
+}

@@ -11,8 +11,8 @@
           <div class="label">01 / ABOUT</div>
           <div class="body">
             <p class="lede">
-              I automate deployments, run cloud infrastructure and work to keep systems reliable.
-              Hands-on with AWS, Kubernetes, Terraform and CI/CD pipelines.
+              I test and tune the performance of cloud-native applications and APIs, and automate the pipelines around
+              them. I came to it from DevOps, with hands-on AWS, Kubernetes and Terraform.
             </p>
           </div>
         </section>
@@ -22,7 +22,10 @@
           <div class="body">
             <a v-for="p in projects" :key="p.id" class="prj" :href="p.url" target="_blank" rel="noopener noreferrer">
               <span class="meta">{{ p.id }}</span>
-              <span class="name">{{ p.name }}</span>
+              <span>
+                <span class="name">{{ p.name }}</span>
+                <span v-if="p.stack" class="meta stack">{{ p.stack }}</span>
+              </span>
               <span class="meta">{{ p.date }} &nearr;</span>
             </a>
           </div>
@@ -31,9 +34,9 @@
         <section class="row">
           <div class="label">03 / EXPERIENCE</div>
           <div class="body">
-            <article v-for="job in experience" :key="job.company" class="exp">
+            <article v-for="job in experience" :key="job.position + job.dates" class="exp">
               <h3><a :href="job.url" target="_blank" rel="noopener noreferrer">{{ job.company }}</a></h3>
-              <p class="meta">{{ job.position }}</p>
+              <p class="meta">{{ job.position }} &middot; {{ job.dates }}</p>
               <ul>
                 <li v-for="item in job.items" :key="item">{{ item }}</li>
               </ul>
@@ -54,7 +57,20 @@
         </section>
 
         <section class="row">
-          <div class="label">05 / CONTACT</div>
+          <div class="label">05 / CERTIFICATES</div>
+          <div class="body">
+            <table class="kv">
+              <tr v-for="c in certificates" :key="c.name">
+                <td colspan="2">
+                  <a class="cert" :href="c.url" target="_blank" rel="noopener noreferrer">{{ c.name }} &nearr;</a>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="row">
+          <div class="label">06 / CONTACT</div>
           <div class="body">
             <div class="links">
               <a href="mailto:rsharique24@gmail.com">Email</a>
@@ -80,58 +96,55 @@ export default {
       projects: [
         { id: 'PRJ-004', date: '2025-04', name: 'Observability', url: 'https://shariques.notion.site/Observability-14a79f1ca8e480d0a341c25fa0a515e9' },
         { id: 'PRJ-003', date: '2025-03', name: 'Portfolio', url: 'https://shariques.notion.site/Portfolio-1bd79f1ca8e480c0a723e2cc1aff9784' },
-        { id: 'PRJ-002', date: '2024-10', name: "Stan's Robot Shop", url: 'https://shariques.notion.site/Microservices-Application-11479f1ca8e48093b458db91397835d9' },
-        { id: 'PRJ-001', date: '2024-08', name: 'Three-tier Web Application', url: 'https://shariques.notion.site/MERN-Deployment-a1b0904b3c954b64a381a666854e429a' },
+        {
+          id: 'PRJ-002', date: '2024-10', name: "Stan's Robot Shop",
+          stack: 'Kubernetes · Amazon EKS · Helm · IAM OIDC · EBS CSI · ALB Ingress',
+          url: 'https://shariques.notion.site/Microservices-Application-11479f1ca8e48093b458db91397835d9',
+        },
+        {
+          id: 'PRJ-001', date: '2024-08', name: 'Three-tier Web Application',
+          stack: 'Terraform · Elastic Beanstalk · AWS Amplify · MongoDB Atlas · GitHub Actions · Route 53',
+          url: 'https://shariques.notion.site/MERN-Deployment-a1b0904b3c954b64a381a666854e429a',
+        },
       ],
       stack: [
-        ['Cloud', 'Amazon Web Services'],
-        ['IaC', 'Terraform'],
-        ['Containers', 'Docker, Kubernetes'],
+        ['Performance', 'Locust, k6, JMeter'],
+        ['Observability', 'Grafana, Prometheus, ELK Stack'],
+        ['Cloud', 'AWS (EC2, ECS, EKS, VPC, IAM, ALB, ECR, Route 53, S3); GCP (Compute Engine, GKE); DigitalOcean'],
+        ['IaC', 'Terraform, Docker Compose'],
+        ['Containers', 'Docker, Kubernetes, Helm, eksctl'],
+        ['Data stores', 'PostgreSQL, MySQL, MongoDB, Redis'],
         ['CI/CD', 'GitHub Actions, Jenkins'],
-        ['OS', 'Linux, Windows'],
-        ['Languages', 'Python, C++'],
+      ],
+      certificates: [
+        { name: 'Claude Code in Action', url: 'https://verify.skilljar.com/c/ii6n3mn57ez7' },
+        {
+          name: "CS50's Introduction to Programming with Python",
+          url: 'https://drive.google.com/file/d/1e901_m-SpZvDYjMmDagVyZQxprkSyuHC/view?usp=sharing',
+        },
       ],
       experience: [
+        {
+          company: 'Vantage Circle',
+          url: 'https://www.vantagecircle.com/',
+          position: 'Associate Performance Test Engineer',
+          dates: '2026/04 – Present',
+          items: [
+            'Automated weekly Lighthouse performance audits via GitHub Actions, using AI to detect regressions, prioritize findings, and route remediation insights, reducing manual analysis by 50%',
+            'Developed an AI-powered performance dashboard consolidating load-testing output and system monitoring metrics into a single view, shortening the path from test execution to trend, bottleneck, and SLA adherence analysis',
+            'Engineered and executed performance testing strategies for cloud-native applications and APIs, diagnosing scalability limits, resource constraints, and latency issues across critical services',
+            'Drove root-cause analysis of performance regressions with development, DevOps, and platform teams, tuning system configuration to improve application reliability, scalability, and SLA adherence',
+          ],
+        },
         {
           company: 'PearlThoughts',
           url: 'https://pearlthoughts.com/',
           position: 'DevOps Engineer Intern',
+          dates: '2024/06 – 2024/07',
           items: [
-            'Configured essential AWS components, including EC2, VPC, Security Groups, Application Load Balancer, and IAM Roles, to ensure secure and scalable deployment',
-            'Deployed a web application using Strapi and React on AWS ECS Fargate utilizing Terraform, implementing Infrastructure as Code (IaC) for efficient resource management',
-            'Utilized Docker to containerize the application and pushed the image to AWS ECR, reducing deployment time by 30%',
-            'Developed a CI/CD pipeline with GitHub Actions, achieving a 60% faster deployment process and a 20% increase in successful deployments',
-          ],
-        },
-        {
-          company: 'Assam Police Radio Organisation (APRO)',
-          url: 'https://police.assam.gov.in/portlet-innerpage/assam-police-radio-organisation-apro',
-          position: 'Internship Trainee',
-          items: [
-            'Acquired expertise in radio communication systems, operating and troubleshooting a wide range of equipment, resulting in enhanced team communication and reduced downtime by 40%',
-            'Designed and deployed an Inverted-V antenna with operating frequencies of 7 MHz, 14 MHz and 21 MHz',
-          ],
-        },
-        {
-          company: 'OLatus',
-          url: 'https://olatus.com/',
-          position: 'Intern',
-          items: [
-            'Developed computer vision software for an autonomous robot using OpenCV, enabling real-time perception and analysis',
-            "Implemented object detection algorithms to identify and track objects, improving the robot's decision-making capabilities",
-            'Optimized image processing techniques for noise reduction, edge detection, and feature extraction, enhancing visual recognition accuracy',
-            'Acquired strong robotics expertise, integrating computer vision with autonomous navigation and control mechanisms',
-          ],
-        },
-        {
-          company: 'BSNL',
-          url: 'https://www.bsnl.co.in/',
-          position: 'Intern',
-          items: [
-            'Gained a strong foundation in telecom services, understanding communication operations, including network infrastructure, signal transmission, routing, and protocols',
-            'Studied telecom network architectures, including cellular, fiber-optic, and satellite communication systems, enhancing knowledge of connectivity solutions',
-            'Explored signal processing techniques, learning about modulation, error correction, and data transmission methods for efficient communication',
-            'Developed an understanding of telecom protocols, such as TCP/IP, VoIP, and LTE, ensuring seamless and secure data exchange across networks',
+            'Deployed a Strapi and React application to AWS ECS Fargate using Terraform, codifying EC2, VPC, security groups, Application Load Balancer, and IAM roles as infrastructure as code',
+            'Containerized the application with Docker and published images to Amazon ECR, reducing deployment time by 30%',
+            'Automated build and release with GitHub Actions, delivering 60% faster deployments and a 20% increase in successful deployments',
           ],
         },
       ],
