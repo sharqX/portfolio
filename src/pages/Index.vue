@@ -94,8 +94,16 @@ export default {
   data() {
     return {
       projects: [
-        { id: 'PRJ-004', date: '2025-04', name: 'Observability', url: 'https://shariques.notion.site/Observability-14a79f1ca8e480d0a341c25fa0a515e9' },
-        { id: 'PRJ-003', date: '2025-03', name: 'Portfolio', url: 'https://shariques.notion.site/Portfolio-1bd79f1ca8e480c0a723e2cc1aff9784' },
+        {
+          id: 'PRJ-004', date: '2025-04', name: 'Observability',
+          stack: 'Prometheus · Alertmanager · Grafana · Kubernetes · Amazon EKS · eksctl',
+          url: 'https://shariques.notion.site/Observability-14a79f1ca8e480d0a341c25fa0a515e9',
+        },
+        {
+          id: 'PRJ-003', date: '2025-03', name: 'Portfolio',
+          stack: 'Gridsome · Vue · Tailwind CSS · Docker · nginx · GitHub Actions · AWS EC2',
+          url: 'https://shariques.notion.site/Portfolio-1bd79f1ca8e480c0a723e2cc1aff9784',
+        },
         {
           id: 'PRJ-002', date: '2024-10', name: "Stan's Robot Shop",
           stack: 'Kubernetes · Amazon EKS · Helm · IAM OIDC · EBS CSI · ALB Ingress',
