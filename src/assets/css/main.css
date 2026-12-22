@@ -15,6 +15,14 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
+html[data-theme='dark'] {
+  --paper: #0f0f0d;
+  --ink: #efeee8;
+  --mute: #a2a29a;
+  --hair: rgba(239, 238, 232, 0.16);
+  color-scheme: dark;
+}
+
 html {
   font-family: var(--font-sans);
 }
@@ -366,4 +374,69 @@ a:focus-visible {
 
 .cert:hover {
   text-decoration-color: var(--signal);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover .theme-label {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 4px;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.theme-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+}
+
+.theme-label--to-light {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-label--to-dark {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-label--to-light {
+  display: inline;
+}
+
+/* Ink wipe: the new theme is revealed by a growing clip-path set from JS. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (max-width: 720px) {
+  .bar-title {
+    display: none;
+  }
 }
