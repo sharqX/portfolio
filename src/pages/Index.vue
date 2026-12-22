@@ -4,7 +4,12 @@
       <main>
         <section class="sheet-hero">
           <h1>Sharique<i>.</i></h1>
-          <p class="meta">OPEN TO WORK</p>
+          <p class="hero-cta">
+            <a ref="magnet" class="magnet" href="https://drive.google.com/file/d/1RqT5WxpXJJY3qrGvEeyV0HqeZ6PtV6VR/view?usp=sharing"
+              target="_blank" rel="noopener noreferrer" aria-label="Open to work: view my resume (opens in a new tab)">
+              <span class="magnet-label">OPEN TO WORK</span>
+            </a>
+          </p>
         </section>
 
         <section class="row">
@@ -90,6 +95,58 @@
 export default {
   metaInfo: {
     title: 'Home',
+  },
+  mounted() {
+    const el = this.$refs.magnet;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!el || !canHover || reduce) return;
+
+    const RANGE = 110; // px beyond the button's edge where the pull starts
+    const PULL = 0.3; // how far the button follows the cursor
+    const LEAN = 0.7; // extra lean of the label, on top of the button's
+    const MAX = 14; // px cap for the button's travel
+    let frame = null;
+    let pointer = null;
+
+    const reset = () => {
+      el.classList.remove('is-near');
+      el.style.setProperty('--mx', '0px');
+      el.style.setProperty('--my', '0px');
+      el.style.setProperty('--lx', '0px');
+      el.style.setProperty('--ly', '0px');
+    };
+
+    const update = () => {
+      frame = null;
+      if (!pointer) return;
+      const box = el.getBoundingClientRect();
+      const dx = pointer.x - (box.left + box.width / 2);
+      const dy = pointer.y - (box.top + box.height / 2);
+      const reach = Math.max(box.width, box.height) / 2 + RANGE;
+      if (Math.hypot(dx, dy) > reach) { reset(); return; }
+      const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+      const mx = clamp(dx * PULL, MAX);
+      const my = clamp(dy * PULL, MAX);
+      el.classList.add('is-near');
+      el.style.setProperty('--mx', `${mx}px`);
+      el.style.setProperty('--my', `${my}px`);
+      el.style.setProperty('--lx', `${mx * LEAN}px`);
+      el.style.setProperty('--ly', `${my * LEAN}px`);
+    };
+
+    this.onPointerMove = (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    this.onPointerLeave = () => { pointer = null; reset(); };
+
+    window.addEventListener('pointermove', this.onPointerMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', this.onPointerLeave);
+  },
+  beforeDestroy() {
+    window.removeEventListener('pointermove', this.onPointerMove);
+    document.documentElement.removeEventListener('mouseleave', this.onPointerLeave);
   },
   data() {
     return {
