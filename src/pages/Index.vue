@@ -3,7 +3,7 @@
     <transition name="fade" appear>
       <main>
         <section class="sheet-hero">
-          <h1>Sharique<i>.</i></h1>
+          <h1>Sharique<i ref="dot">.</i></h1>
           <p class="hero-cta">
             <a ref="magnet" class="magnet" href="https://drive.google.com/file/d/1RqT5WxpXJJY3qrGvEeyV0HqeZ6PtV6VR/view?usp=sharing"
               target="_blank" rel="noopener noreferrer" aria-label="Open to work: view my resume (opens in a new tab)">
@@ -102,14 +102,18 @@ export default {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!el || !canHover || reduce) return;
 
-    const RANGE = 110; // px beyond the button's edge where the pull starts
-    const PULL = 0.3; // how far the button follows the cursor
+    // The pull begins at the orange dot in the heading and strengthens the closer
+    // the cursor gets to the button.
+    const PULL = 0.3; // how far the button follows the cursor at full strength
     const LEAN = 0.7; // extra lean of the label, on top of the button's
     const MAX = 14; // px cap for the button's travel
+    const MIN_REACH = 120; // px, so the field never collapses if the dot is very close
     let frame = null;
     let pointer = null;
+    let offset = { x: 0, y: 0 }; // the button's current travel, so we can measure its resting position
 
     const reset = () => {
+      offset = { x: 0, y: 0 };
       el.classList.remove('is-near');
       el.style.setProperty('--mx', '0px');
       el.style.setProperty('--my', '0px');
@@ -121,13 +125,28 @@ export default {
       frame = null;
       if (!pointer) return;
       const box = el.getBoundingClientRect();
-      const dx = pointer.x - (box.left + box.width / 2);
-      const dy = pointer.y - (box.top + box.height / 2);
-      const reach = Math.max(box.width, box.height) / 2 + RANGE;
-      if (Math.hypot(dx, dy) > reach) { reset(); return; }
+      const cx = box.left + box.width / 2 - offset.x;
+      const cy = box.top + box.height / 2 - offset.y;
+      const dx = pointer.x - cx;
+      const dy = pointer.y - cy;
+
+      const dotEl = this.$refs.dot;
+      let reach = MIN_REACH;
+      if (dotEl) {
+        const d = dotEl.getBoundingClientRect();
+        reach = Math.max(MIN_REACH, Math.hypot(d.left + d.width / 2 - cx, d.top + d.height / 2 - cy));
+      }
+
+      const dist = Math.hypot(dx, dy);
+      if (dist >= reach) { reset(); return; }
+
+      // 0 at the dot, 1 on the button; squared so the pull builds up gradually.
+      const closeness = 1 - dist / reach;
+      const strength = closeness * closeness;
       const clamp = (v, m) => Math.max(-m, Math.min(m, v));
-      const mx = clamp(dx * PULL, MAX);
-      const my = clamp(dy * PULL, MAX);
+      const mx = clamp(dx * PULL, MAX) * strength;
+      const my = clamp(dy * PULL, MAX) * strength;
+      offset = { x: mx, y: my };
       el.classList.add('is-near');
       el.style.setProperty('--mx', `${mx}px`);
       el.style.setProperty('--my', `${my}px`);

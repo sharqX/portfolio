@@ -16,7 +16,7 @@
 
     <footer class="sheet-foot meta">
       <span>&copy; Sharique Zarar Rahman 2026</span>
-      <span>Rev 2026.12 &middot; Gridsome &middot; Docker &middot; AWS EC2</span>
+      <span>Rev 2026.12</span>
     </footer>
   </div>
 </template>
