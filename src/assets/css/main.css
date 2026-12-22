@@ -433,7 +433,7 @@ html[data-theme='dark'] .theme-label--to-light {
   --ly: 0px;
   display: inline-block;
   padding: 10px 18px;
-  border: 1px solid var(--ink);
+  margin-left: -18px; /* keeps the text on the same left edge as the heading */
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.02em;
@@ -449,6 +449,10 @@ html[data-theme='dark'] .theme-label--to-light {
 
 .magnet-label {
   display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
   transform: translate(var(--lx), var(--ly));
   transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
