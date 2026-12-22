@@ -20,7 +20,8 @@ The Dockerfile sets `NODE_OPTIONS=--openssl-legacy-provider` for the build (Grid
 
 - **Gridsome app** (`gridsome.config.js`): only plugin is `gridsome-plugin-tailwindcss2` (config in `tailwind.config.js`, entry CSS `src/assets/css/main.css`). `gridsome.server.js` is empty boilerplate — no data sources/GraphQL collections are used; content lives directly in Vue pages.
 - `src/main.js` registers the default layout (`Layout`) and `AppIcon` (FontAwesome) as global components. **FontAwesome icons must be added to `library.add(...)` in `main.js`** before use in templates.
-- Pages: `src/pages/` (`Index.vue`, `Resume.vue`, `404.vue`); `src/components/Tab(s).vue` is a custom tabs component.
+- Pages: `src/pages/` (`Index.vue`, `404.vue`). Design is a "spec sheet" (paper/ink, 1px rules, one orange signal colour); the shared styles are in `src/assets/css/main.css`, and fonts load from Google Fonts in `src/layouts/Default.vue`.
+- Local `yarn build` can fail on `sharp` (old native module, no prebuilt for modern Node); the Docker build is the reliable path.
 
 ## Deployment
 
