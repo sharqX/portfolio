@@ -11,8 +11,8 @@
           <div class="label">01 / ABOUT</div>
           <div class="body">
             <p class="lede">
-              I test and tune the performance of cloud-native applications and APIs, and automate the pipelines around
-              them. I came to it from DevOps, with hands-on AWS, Kubernetes and Terraform.
+              I'm a software engineer who works on the reliability side: performance testing, CI/CD automation and
+              cloud infrastructure on AWS, built with Locust, GitHub Actions and Terraform.
             </p>
           </div>
         </section>
