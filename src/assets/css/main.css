@@ -510,3 +510,58 @@ html[data-theme='dark'] .theme-label--to-light {
     transform: none;
   }
 }
+
+/* Custom cursor: a small square that grows into an inverting block over links. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: difference; /* white becomes the inverse of whatever is underneath, in both themes */
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor-block {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: #fff;
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.2, 1);
+}
+
+.cursor.is-link .cursor-block {
+  transform: scale(4.2);
+}
+
+.cursor.is-down .cursor-block {
+  transform: scale(0.7);
+}
+
+.cursor.is-link.is-down .cursor-block {
+  transform: scale(3.6);
+}
+
+/* The theme wipe snapshots the page; hide the cursor so it isn't frozen into it. */
+html.theme-wipe .cursor {
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-block {
+    transition: none;
+  }
+}

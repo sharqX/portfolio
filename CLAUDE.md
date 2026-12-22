@@ -12,6 +12,7 @@ Package manager is **yarn** (`yarn.lock`); Node 22 (`.node-version`).
 
 - `yarn develop` — dev server with hot reload (GraphQL explorer via `yarn explore`)
 - `yarn build` — static build into `dist/`
+- `yarn previews [name]` — recapture the company-website screenshots in `static/previews/` used by the hover cards in the Experience section (uses the locally installed Chrome; check the images before committing). Sites are listed in `scripts/capture-previews.mjs`.
 - `docker-compose up` — runs the published `thesharqx/portfolio:latest` image plus nginx (ports 80/443); note it pulls from Docker Hub rather than building locally. The README's `localhost:8080` is the app container's internal port, which compose only `expose`s.
 
 The Dockerfile sets `NODE_OPTIONS=--openssl-legacy-provider` for the build (Gridsome 0.7 / old webpack on modern Node). If running `yarn build` locally on Node 17+ fails with an OpenSSL error, set that variable.

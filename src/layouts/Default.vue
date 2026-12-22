@@ -1,5 +1,6 @@
 <template>
   <div class="sheet">
+    <CustomCursor />
     <header class="sheet-bar meta">
       <span class="bar-title">SOFTWARE ENGINEER / INFRASTRUCTURE</span>
       <button class="theme-toggle" type="button" aria-label="Toggle dark mode" :aria-pressed="String(isDark)"
@@ -22,11 +23,14 @@
 </template>
 
 <script>
+import CustomCursor from '../components/CustomCursor.vue';
+
 const GA_MEASUREMENT_ID = 'G-P4W5E7FPB0';
 
 const THEME_INIT = "(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()";
 
 export default {
+  components: { CustomCursor },
   data() {
     // Injected at build time by the deploy pipeline; "dev" when running locally.
     return { isDark: false, version: process.env.GRIDSOME_APP_VERSION || 'dev' };
@@ -65,7 +69,9 @@ export default {
       const y = box.top + box.height / 2;
       const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
+      root.classList.add('theme-wipe');
       const transition = document.startViewTransition(apply);
+      transition.finished.finally(() => root.classList.remove('theme-wipe'));
       transition.ready.then(() => {
         root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
